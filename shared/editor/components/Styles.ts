@@ -1489,6 +1489,11 @@ ol li {
 .${EditorStyleHelper.checklistWrapper} {
   position: relative;
   margin: 1em 0;
+
+  .${EditorStyleHelper.checklistWrapper} {
+    position: static;
+    margin: 0;
+  }
 }
 
 .${EditorStyleHelper.checklistCompletedToggle} {
@@ -1764,6 +1769,17 @@ mark {
     margin: 0.5em 0 -0.75em 0px;
     overflow: hidden;
     position: relative;
+  }
+
+  &.ProseMirror-selectednode {
+    outline: none;
+
+    & + .mermaid-diagram-wrapper {
+      &:not(.empty) {
+        cursor: zoom-in;
+      }
+      outline: 2px solid ${props.theme.selected};
+    }
   }
 }
 
@@ -2586,6 +2602,7 @@ del {
     }
     flex-grow: 1;
     overflow: unset;
+    min-width: 0;
   }
 }
 `;
